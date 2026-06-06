@@ -33,10 +33,49 @@ public class MainActivity extends AppCompatActivity {
         buttonCalculate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                calculateAge();
             }
         });
     }
 
+    private void calculateAge() {
 
+        String firstName = editTextFirstName.getText().toString().trim();
+        String lastName  = editTextLastName.getText().toString().trim();
+        String dobString = editTextDOB.getText().toString().trim();
+
+        if (firstName.isEmpty() || lastName.isEmpty() || dobString.isEmpty()) {
+            Toast.makeText(this, "Error: All fields are required.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
+        sdf.setLenient(false);
+
+        Date dob;
+        try {
+            dob = sdf.parse(dobString);
+        } catch (ParseException e) {
+            Toast.makeText(this, "Error: Invalid date. Use MM/DD/YYYY format.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        Calendar birthCalendar = Calendar.getInstance();
+        birthCalendar.setTime(dob);
+
+        Calendar todayCalendar = Calendar.getInstance();
+
+        int age = todayCalendar.get(Calendar.YEAR) - birthCalendar.get(Calendar.YEAR);
+
+        if (age < 0) {
+            Toast.makeText(this, "Error: Date of birth cannot be in the future.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        Toast.makeText(
+                this,
+                firstName + " " + lastName + " is " + age + " years old.",
+                Toast.LENGTH_LONG
+        ).show();
+    }
 }
